@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import decimal
 import sys
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 from tap_adanos.client import AdanosStream, OffsetPaginator
@@ -15,7 +15,7 @@ else:
     from typing_extensions import override
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Sequence
 
     import requests
     from singer_sdk.helpers.types import Context, Record
@@ -189,7 +189,7 @@ class MarketSentimentStream(AdanosStream):
     """Source-wide market sentiment snapshot."""
 
     name = "market_sentiment"
-    primary_keys: ClassVar[tuple[str, ...]] = (
+    primary_keys: Sequence[str] = (
         "asset_type",
         "source",
         "period_from",

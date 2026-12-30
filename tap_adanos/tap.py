@@ -28,7 +28,7 @@ class TapAdanos(Tap):
             required=True,
             secret=True,
             title="API Key",
-            description="Adanos API key from https://adanos.org/register.",
+            description="Adanos API key from https://adanos.com/register.",
         ),
         th.Property(
             "asset_type",

@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import cached_property
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from singer_sdk.authenticators import APIKeyAuthenticator
 from singer_sdk.pagination import BaseAPIPaginator, SinglePagePaginator
@@ -18,6 +18,8 @@ else:
     from typing_extensions import override
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     import requests
     from singer_sdk.helpers.types import Context, Record
 
@@ -41,7 +43,7 @@ class OffsetPaginator(BaseAPIPaginator[int]):
 class AdanosStream(RESTStream):
     """Base stream for the Adanos Market Sentiment API."""
 
-    primary_keys: ClassVar[tuple[str, ...]] = (
+    primary_keys: Sequence[str] = (
         "asset_symbol",
         "source",
         "period_from",
@@ -109,7 +111,7 @@ class AdanosStream(RESTStream):
     @cached_property
     def period_to(self) -> str:
         """Return a stable period end marker for emitted records."""
-        return str(self.config.get("end_date") or datetime.now(timezone.utc).date().isoformat())
+        return str(self.config.get("end_date") or datetime.now(UTC).date().isoformat())
 
     @override
     def get_new_paginator(self) -> BaseAPIPaginator[Any]:
