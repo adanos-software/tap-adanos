@@ -29,7 +29,7 @@ uv tool install git+https://github.com/adanos-software/tap-adanos.git@main
 
 | Setting | Required | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | Yes | | Adanos API key from [adanos.org/register](https://adanos.org/register). |
+| `api_key` | Yes | | Adanos API key from [adanos.com/register](https://adanos.com/register). |
 | `asset_type` | No | `stock` | `stock` or `crypto`. Crypto currently uses Reddit data. |
 | `stock_source` | No | `reddit` | Stock source: `reddit`, `x`, `news`, or `polymarket`. |
 | `symbols` | Yes | | One or more symbols used by `asset_sentiment` and `asset_comparison`. |
@@ -88,7 +88,7 @@ meltano run tap-adanos target-jsonl
 
 ## Development
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync

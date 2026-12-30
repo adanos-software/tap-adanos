@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
 import jsonschema
@@ -232,7 +232,7 @@ def test_period_to_defaults_to_current_utc_date() -> None:
     """Open-ended snapshots should request and emit the same stable UTC end date."""
     config = {key: value for key, value in SAMPLE_CONFIG.items() if key != "end_date"}
     stream = MarketSentimentStream(TapAdanos(config=config))
-    expected = datetime.now(timezone.utc).date().isoformat()
+    expected = datetime.now(UTC).date().isoformat()
 
     assert stream.period_to == expected
     assert stream.window_params == {"from": "2026-07-01", "to": expected}

@@ -22,7 +22,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -31,7 +30,7 @@ classifiers = [
 ]
 license = "Apache-2.0"
 license-files = [ "LICENSE" ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "singer-sdk~=0.54.5",
     "requests~=2.34.0",
@@ -40,7 +39,7 @@ dependencies = [
 
 [project.urls]
 Documentation = "https://api.adanos.org/docs"
-Homepage = "https://adanos.org/"
+Homepage = "https://adanos.com/"
 Issues = "https://github.com/adanos-software/tap-adanos/issues"
 Repository = "https://github.com/adanos-software/tap-adanos"
 
@@ -137,7 +136,7 @@ requires = [
 ]
 env_list = [
     "typing",
-    { prefix = "3.", start = 10 },
+    { prefix = "3.", start = 11 },
 ]
 
 [tool.tox.env_run_base]

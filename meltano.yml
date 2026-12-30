@@ -21,7 +21,7 @@ plugins:
         - name: api_key
           kind: password
           label: API Key
-          description: Adanos API key from https://adanos.org/register.
+          description: Adanos API key from https://adanos.com/register.
           sensitive: true
         - name: asset_type
           kind: options
